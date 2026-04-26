@@ -1,0 +1,768 @@
+{
+  "glucose_fasting": {
+    "name": "Blood Glucose (Fasting)",
+    "aliases": ["glucose fasting", "fasting glucose", "fbs", "fasting blood sugar", "fasting blood glucose", "fbg", "blood glucose fasting"],
+    "unit": "mg/dL",
+    "description": "Measures blood sugar after at least 8 hours of fasting. Used to diagnose and monitor diabetes and prediabetes.",
+    "ranges": [
+      { "min": 0,   "max": 99,   "status": "Normal",      "critical": false },
+      { "min": 100, "max": 125,  "status": "Prediabetes", "critical": false },
+      { "min": 126, "max": 399,  "status": "Diabetes",    "critical": false },
+      { "min": 400, "max": 1000, "status": "Critically High – Hyperglycemic Emergency", "critical": true }
+    ],
+    "source": "American Diabetes Association (ADA), 2024 Standards of Care"
+  },
+  "glucose_postprandial": {
+    "name": "Blood Glucose (2-hr Postprandial)",
+    "aliases": ["postprandial glucose", "pp glucose", "2hr glucose", "2-hour glucose", "post meal glucose", "ppbs", "post prandial blood sugar"],
+    "unit": "mg/dL",
+    "description": "Measures blood sugar 2 hours after eating. Used alongside fasting glucose to evaluate glucose metabolism.",
+    "ranges": [
+      { "min": 0,   "max": 139,  "status": "Normal",      "critical": false },
+      { "min": 140, "max": 199,  "status": "Prediabetes", "critical": false },
+      { "min": 200, "max": 399,  "status": "Diabetes",    "critical": false },
+      { "min": 400, "max": 1000, "status": "Critically High – Hyperglycemic Emergency", "critical": true }
+    ],
+    "source": "American Diabetes Association (ADA), 2024 Standards of Care"
+  },
+  "hba1c": {
+    "name": "Glycated Hemoglobin (HbA1c)",
+    "aliases": ["hba1c", "a1c", "glycated hemoglobin", "glycosylated hemoglobin", "hemoglobin a1c", "hb a1c"],
+    "unit": "%",
+    "description": "Reflects average blood glucose over the past 2-3 months. Key marker for long-term diabetes management.",
+    "ranges": [
+      { "min": 0.0,  "max": 5.6,  "status": "Normal",      "critical": false },
+      { "min": 5.7,  "max": 6.4,  "status": "Prediabetes", "critical": false },
+      { "min": 6.5,  "max": 9.9,  "status": "Diabetes",    "critical": false },
+      { "min": 10.0, "max": 20.0, "status": "Critically High – Poor Glycemic Control", "critical": true }
+    ],
+    "source": "American Diabetes Association (ADA), 2024 Standards of Care"
+  },
+  "blood_pressure": {
+    "name": "Blood Pressure",
+    "aliases": ["bp", "blood pressure", "b.p.", "arterial pressure", "bp reading"],
+    "unit": "mmHg",
+    "format": "systolic/diastolic",
+    "description": "Measures the force of blood against artery walls. Reported as systolic over diastolic. High BP increases risk of heart disease and stroke.",
+    "systolic": {
+      "ranges": [
+        { "min": 0,   "max": 119,  "status": "Normal",                      "critical": false },
+        { "min": 120, "max": 129,  "status": "Elevated",                    "critical": false },
+        { "min": 130, "max": 139,  "status": "High – Stage 1 Hypertension", "critical": false },
+        { "min": 140, "max": 179,  "status": "High – Stage 2 Hypertension", "critical": false },
+        { "min": 180, "max": 400,  "status": "Hypertensive Crisis",         "critical": true  }
+      ]
+    },
+    "diastolic": {
+      "ranges": [
+        { "min": 0,   "max": 79,   "status": "Normal",                      "critical": false },
+        { "min": 80,  "max": 89,   "status": "High – Stage 1 Hypertension", "critical": false },
+        { "min": 90,  "max": 119,  "status": "High – Stage 2 Hypertension", "critical": false },
+        { "min": 120, "max": 400,  "status": "Hypertensive Crisis",         "critical": true  }
+      ]
+    },
+    "combined_examples": [
+      { "systolic": 120, "diastolic": 80,  "status": "Normal",              "critical": false },
+      { "systolic": 140, "diastolic": 90,  "status": "Stage 2 Hypertension","critical": false },
+      { "systolic": 180, "diastolic": 120, "status": "Hypertensive Crisis", "critical": true  }
+    ],
+    "source": "American Heart Association (AHA) / CDC, 2017 Hypertension Guidelines"
+  },
+  "hemoglobin_male": {
+    "name": "Hemoglobin (Male)",
+    "aliases": ["hemoglobin male", "hb male", "hgb male", "haemoglobin male"],
+    "unit": "g/dL",
+    "description": "Protein in red blood cells that carries oxygen. Low levels indicate anemia; used to assess oxygen-carrying capacity.",
+    "ranges": [
+      { "min": 0.0,  "max": 6.9,  "status": "Critically Low – Severe Anemia",         "critical": true  },
+      { "min": 7.0,  "max": 12.9, "status": "Low – Anemia",                            "critical": false },
+      { "min": 13.0, "max": 17.5, "status": "Normal",                                  "critical": false },
+      { "min": 17.6, "max": 20.0, "status": "High – Polycythemia / Dehydration",       "critical": false },
+      { "min": 20.1, "max": 30.0, "status": "Critically High – Severe Polycythemia",   "critical": true  }
+    ],
+    "source": "Mayo Clinic / WHO Haemoglobin Concentrations Reference"
+  },
+  "hemoglobin_female": {
+    "name": "Hemoglobin (Female)",
+    "aliases": ["hemoglobin female", "hb female", "hgb female", "haemoglobin female"],
+    "unit": "g/dL",
+    "description": "Protein in red blood cells that carries oxygen. Lower normal threshold for females due to menstrual losses.",
+    "ranges": [
+      { "min": 0.0,  "max": 6.9,  "status": "Critically Low – Severe Anemia",         "critical": true  },
+      { "min": 7.0,  "max": 11.9, "status": "Low – Anemia",                            "critical": false },
+      { "min": 12.0, "max": 15.5, "status": "Normal",                                  "critical": false },
+      { "min": 15.6, "max": 18.0, "status": "High – Polycythemia / Dehydration",       "critical": false },
+      { "min": 18.1, "max": 30.0, "status": "Critically High – Severe Polycythemia",   "critical": true  }
+    ],
+    "source": "Mayo Clinic / WHO Haemoglobin Concentrations Reference"
+  },
+  "cholesterol_total": {
+    "name": "Total Cholesterol",
+    "aliases": ["total cholesterol", "cholesterol total", "serum cholesterol", "cholesterol"],
+    "unit": "mg/dL",
+    "description": "Combined measure of all cholesterol in the blood. Elevated levels increase risk of cardiovascular disease.",
+    "ranges": [
+      { "min": 0,   "max": 199.9, "status": "Desirable",       "critical": false },
+      { "min": 200, "max": 239.9, "status": "Borderline High", "critical": false },
+      { "min": 240, "max": 299.9, "status": "High",            "critical": false },
+      { "min": 300, "max": 1000,  "status": "Critically High – Very High Cardiovascular Risk", "critical": true }
+    ],
+    "source": "NIH National Heart, Lung, and Blood Institute (NHLBI)"
+  },
+  "cholesterol_ldl": {
+    "name": "LDL Cholesterol",
+    "aliases": ["ldl", "ldl cholesterol", "low density lipoprotein", "bad cholesterol", "ldl-c"],
+    "unit": "mg/dL",
+    "description": "Known as 'bad' cholesterol. Elevated levels contribute to plaque buildup in arteries and cardiovascular risk.",
+    "ranges": [
+      { "min": 0,   "max": 99,   "status": "Optimal",         "critical": false },
+      { "min": 100, "max": 129,  "status": "Near Optimal",    "critical": false },
+      { "min": 130, "max": 159,  "status": "Borderline High", "critical": false },
+      { "min": 160, "max": 189,  "status": "High",            "critical": false },
+      { "min": 190, "max": 1000, "status": "Very High – Immediate Cardiovascular Risk", "critical": true }
+    ],
+    "source": "NIH National Heart, Lung, and Blood Institute (NHLBI)"
+  },
+  "cholesterol_hdl_male": {
+    "name": "HDL Cholesterol (Male)",
+    "aliases": ["hdl male", "hdl cholesterol male", "high density lipoprotein male", "good cholesterol male", "hdl-c male"],
+    "unit": "mg/dL",
+    "description": "Known as 'good' cholesterol. Higher levels are protective; low HDL increases cardiovascular risk.",
+    "ranges": [
+      { "min": 0,  "max": 29,  "status": "Critically Low – Very High Cardiovascular Risk", "critical": true  },
+      { "min": 30, "max": 39,  "status": "Low – High Cardiovascular Risk",                 "critical": false },
+      { "min": 40, "max": 59,  "status": "Acceptable",                                      "critical": false },
+      { "min": 60, "max": 200, "status": "Optimal – Cardioprotective",                      "critical": false }
+    ],
+    "source": "NIH National Heart, Lung, and Blood Institute (NHLBI)"
+  },
+  "cholesterol_hdl_female": {
+    "name": "HDL Cholesterol (Female)",
+    "aliases": ["hdl female", "hdl cholesterol female", "high density lipoprotein female", "good cholesterol female", "hdl-c female"],
+    "unit": "mg/dL",
+    "description": "Known as 'good' cholesterol. Women generally have higher HDL; low HDL is a cardiovascular risk factor.",
+    "ranges": [
+      { "min": 0,  "max": 39,  "status": "Critically Low – Very High Cardiovascular Risk", "critical": true  },
+      { "min": 40, "max": 49,  "status": "Low – High Cardiovascular Risk",                 "critical": false },
+      { "min": 50, "max": 59,  "status": "Acceptable",                                      "critical": false },
+      { "min": 60, "max": 200, "status": "Optimal – Cardioprotective",                      "critical": false }
+    ],
+    "source": "NIH National Heart, Lung, and Blood Institute (NHLBI)"
+  },
+  "triglycerides": {
+    "name": "Triglycerides",
+    "aliases": ["triglycerides", "tg", "trigs", "serum triglycerides", "triglyceride level"],
+    "unit": "mg/dL",
+    "description": "A type of fat (lipid) in the blood. Elevated levels are linked to heart disease, especially in combination with high LDL or low HDL.",
+    "ranges": [
+      { "min": 0,   "max": 149,  "status": "Normal",          "critical": false },
+      { "min": 150, "max": 199,  "status": "Borderline High", "critical": false },
+      { "min": 200, "max": 499,  "status": "High",            "critical": false },
+      { "min": 500, "max": 5000, "status": "Very High – Acute Pancreatitis Risk", "critical": true }
+    ],
+    "source": "NIH National Heart, Lung, and Blood Institute (NHLBI) / Mayo Clinic"
+  },
+  "platelet_count": {
+    "name": "Platelet Count",
+    "aliases": ["platelets", "platelet count", "thrombocytes", "plt", "platelet"],
+    "unit": "10^3/uL",
+    "description": "Number of platelets in blood. Essential for clotting. Low count causes bleeding risk; high count causes clotting risk.",
+    "ranges": [
+      { "min": 0,    "max": 49.9,  "status": "Critically Low – Severe Bleeding Risk",    "critical": true  },
+      { "min": 50,   "max": 149.9, "status": "Low – Thrombocytopenia",                   "critical": false },
+      { "min": 150,  "max": 400,   "status": "Normal",                                   "critical": false },
+      { "min": 400.1,"max": 999,   "status": "High – Thrombocytosis",                    "critical": false },
+      { "min": 1000, "max": 5000,  "status": "Critically High – Extreme Thrombocytosis", "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "wbc": {
+    "name": "White Blood Cell Count (WBC)",
+    "aliases": ["wbc", "white blood cell", "white blood count", "leukocytes", "leucocytes", "total wbc", "total leukocyte count", "tlc"],
+    "unit": "10^3/uL",
+    "description": "Total count of white blood cells. WBCs fight infection. Elevated count may indicate infection or inflammation; low count indicates immune suppression.",
+    "ranges": [
+      { "min": 0.0,  "max": 1.9,   "status": "Critically Low – Severe Immunosuppression", "critical": true  },
+      { "min": 2.0,  "max": 3.9,   "status": "Low – Leukopenia",                          "critical": false },
+      { "min": 4.0,  "max": 11.0,  "status": "Normal",                                    "critical": false },
+      { "min": 11.1, "max": 29.9,  "status": "High – Leukocytosis",                       "critical": false },
+      { "min": 30.0, "max": 100.0, "status": "Critically High – Possible Leukemia",       "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "rbc_male": {
+    "name": "Red Blood Cell Count (Male)",
+    "aliases": ["rbc male", "red blood cell male", "red blood count male", "erythrocytes male"],
+    "unit": "10^6/uL",
+    "description": "Number of red blood cells per microliter of blood. RBCs carry oxygen. Used to assess anemia or polycythemia.",
+    "ranges": [
+      { "min": 0.0,  "max": 3.0,  "status": "Critically Low – Severe Anemia",         "critical": true  },
+      { "min": 3.1,  "max": 4.34, "status": "Low",                                    "critical": false },
+      { "min": 4.35, "max": 5.65, "status": "Normal",                                 "critical": false },
+      { "min": 5.66, "max": 7.0,  "status": "High",                                   "critical": false },
+      { "min": 7.1,  "max": 20.0, "status": "Critically High – Severe Polycythemia",  "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "rbc_female": {
+    "name": "Red Blood Cell Count (Female)",
+    "aliases": ["rbc female", "red blood cell female", "red blood count female", "erythrocytes female"],
+    "unit": "10^6/uL",
+    "description": "Number of red blood cells per microliter. Females have a slightly lower normal range than males.",
+    "ranges": [
+      { "min": 0.0,  "max": 2.9,  "status": "Critically Low – Severe Anemia",         "critical": true  },
+      { "min": 3.0,  "max": 3.91, "status": "Low",                                    "critical": false },
+      { "min": 3.92, "max": 5.13, "status": "Normal",                                 "critical": false },
+      { "min": 5.14, "max": 6.5,  "status": "High",                                   "critical": false },
+      { "min": 6.6,  "max": 20.0, "status": "Critically High – Severe Polycythemia",  "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "hematocrit_male": {
+    "name": "Hematocrit (Male)",
+    "aliases": ["hematocrit male", "haematocrit male", "hct male", "pcv male", "packed cell volume male"],
+    "unit": "%",
+    "description": "Percentage of blood volume occupied by red blood cells. Used alongside hemoglobin to diagnose anemia or polycythemia.",
+    "ranges": [
+      { "min": 0.0,  "max": 25.0,  "status": "Critically Low",  "critical": true  },
+      { "min": 25.1, "max": 40.6,  "status": "Low",             "critical": false },
+      { "min": 40.7, "max": 50.3,  "status": "Normal",          "critical": false },
+      { "min": 50.4, "max": 60.0,  "status": "High",            "critical": false },
+      { "min": 60.1, "max": 100.0, "status": "Critically High", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "hematocrit_female": {
+    "name": "Hematocrit (Female)",
+    "aliases": ["hematocrit female", "haematocrit female", "hct female", "pcv female", "packed cell volume female"],
+    "unit": "%",
+    "description": "Percentage of blood volume occupied by red blood cells. Lower threshold for females.",
+    "ranges": [
+      { "min": 0.0,  "max": 22.0,  "status": "Critically Low",  "critical": true  },
+      { "min": 22.1, "max": 36.0,  "status": "Low",             "critical": false },
+      { "min": 36.1, "max": 44.3,  "status": "Normal",          "critical": false },
+      { "min": 44.4, "max": 55.0,  "status": "High",            "critical": false },
+      { "min": 55.1, "max": 100.0, "status": "Critically High", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "alt": {
+    "name": "Alanine Aminotransferase (ALT)",
+    "aliases": ["alt", "alanine aminotransferase", "alanine transaminase", "sgpt", "serum glutamate pyruvate transaminase"],
+    "unit": "U/L",
+    "description": "Liver enzyme. Elevated ALT is a sensitive marker for liver damage, hepatitis, or fatty liver disease.",
+    "ranges": [
+      { "min": 0,    "max": 6,    "status": "Low (rarely clinically significant)",       "critical": false },
+      { "min": 7,    "max": 56,   "status": "Normal",                                    "critical": false },
+      { "min": 57,   "max": 200,  "status": "Mildly Elevated – Possible Liver Stress",   "critical": false },
+      { "min": 201,  "max": 1000, "status": "Significantly Elevated – Liver Disease",    "critical": false },
+      { "min": 1001, "max": 5000, "status": "Critically Elevated – Acute Liver Injury",  "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "ast": {
+    "name": "Aspartate Aminotransferase (AST)",
+    "aliases": ["ast", "aspartate aminotransferase", "aspartate transaminase", "sgot", "serum glutamic oxaloacetic transaminase"],
+    "unit": "U/L",
+    "description": "Enzyme found in liver, heart, and muscle. Elevated AST alongside ALT indicates liver damage; elevated AST alone may indicate muscle or cardiac injury.",
+    "ranges": [
+      { "min": 0,    "max": 9,    "status": "Low (rarely clinically significant)",             "critical": false },
+      { "min": 10,   "max": 40,   "status": "Normal",                                         "critical": false },
+      { "min": 41,   "max": 200,  "status": "Mildly Elevated",                                "critical": false },
+      { "min": 201,  "max": 1000, "status": "Significantly Elevated – Liver or Muscle Disease","critical": false },
+      { "min": 1001, "max": 5000, "status": "Critically Elevated – Acute Injury",             "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "alkaline_phosphatase": {
+    "name": "Alkaline Phosphatase (ALP)",
+    "aliases": ["alp", "alkaline phosphatase", "alk phos", "alkphos"],
+    "unit": "U/L",
+    "description": "Enzyme related to liver and bone. Elevated ALP may indicate liver disease, bile duct obstruction, or bone disorders.",
+    "ranges": [
+      { "min": 0,   "max": 43,   "status": "Low",                                               "critical": false },
+      { "min": 44,  "max": 147,  "status": "Normal",                                            "critical": false },
+      { "min": 148, "max": 500,  "status": "Elevated – Possible Liver or Bone Disease",         "critical": false },
+      { "min": 501, "max": 5000, "status": "Critically Elevated – Severe Liver/Bone Pathology", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "total_bilirubin": {
+    "name": "Total Bilirubin",
+    "aliases": ["bilirubin total", "total bilirubin", "t.bili", "tbil", "serum bilirubin"],
+    "unit": "mg/dL",
+    "description": "Breakdown product of red blood cells processed by the liver. Elevated bilirubin causes jaundice and may indicate liver disease or hemolysis.",
+    "ranges": [
+      { "min": 0.0,  "max": 1.2,  "status": "Normal",                                        "critical": false },
+      { "min": 1.3,  "max": 3.0,  "status": "Mildly Elevated – Mild Jaundice",               "critical": false },
+      { "min": 3.1,  "max": 10.0, "status": "High – Jaundice / Liver Disease",               "critical": false },
+      { "min": 10.1, "max": 50.0, "status": "Critically High – Severe Hepatic Dysfunction",   "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "creatinine_male": {
+    "name": "Serum Creatinine (Male)",
+    "aliases": ["creatinine male", "serum creatinine male", "cr male", "crea male"],
+    "unit": "mg/dL",
+    "description": "Waste product filtered by kidneys. Elevated creatinine indicates reduced kidney filtration function.",
+    "ranges": [
+      { "min": 0.0,  "max": 0.73, "status": "Low",                                     "critical": false },
+      { "min": 0.74, "max": 1.35, "status": "Normal",                                  "critical": false },
+      { "min": 1.36, "max": 5.0,  "status": "High – Possible Kidney Dysfunction",     "critical": false },
+      { "min": 5.1,  "max": 20.0, "status": "Critically High – Severe Renal Failure", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "creatinine_female": {
+    "name": "Serum Creatinine (Female)",
+    "aliases": ["creatinine female", "serum creatinine female", "cr female", "crea female"],
+    "unit": "mg/dL",
+    "description": "Waste product filtered by kidneys. Females have a lower normal range due to lower muscle mass.",
+    "ranges": [
+      { "min": 0.0,  "max": 0.58, "status": "Low",                                     "critical": false },
+      { "min": 0.59, "max": 1.04, "status": "Normal",                                  "critical": false },
+      { "min": 1.05, "max": 4.0,  "status": "High – Possible Kidney Dysfunction",     "critical": false },
+      { "min": 4.1,  "max": 20.0, "status": "Critically High – Severe Renal Failure", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "blood_urea_nitrogen": {
+    "name": "Blood Urea Nitrogen (BUN)",
+    "aliases": ["bun", "blood urea nitrogen", "urea nitrogen", "serum urea", "urea"],
+    "unit": "mg/dL",
+    "description": "Measure of urea nitrogen in blood. Elevated BUN alongside creatinine indicates kidney impairment; may also rise with dehydration or high protein intake.",
+    "ranges": [
+      { "min": 0,  "max": 6,   "status": "Low",                                                "critical": false },
+      { "min": 7,  "max": 20,  "status": "Normal",                                             "critical": false },
+      { "min": 21, "max": 60,  "status": "High – Possible Kidney Dysfunction or Dehydration",  "critical": false },
+      { "min": 61, "max": 200, "status": "Critically High – Uremia Risk",                      "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "egfr": {
+    "name": "Estimated Glomerular Filtration Rate (eGFR)",
+    "aliases": ["egfr", "gfr", "estimated gfr", "glomerular filtration rate", "kidney filtration rate"],
+    "unit": "mL/min/1.73m2",
+    "description": "Estimates how well kidneys filter waste. Used to stage chronic kidney disease (CKD).",
+    "ranges": [
+      { "min": 0,  "max": 14,  "status": "Kidney Failure – CKD Stage 5",              "critical": true  },
+      { "min": 15, "max": 29,  "status": "Very Severely Reduced – CKD Stage 4",       "critical": true  },
+      { "min": 30, "max": 44,  "status": "Severely Reduced – CKD Stage 3b",           "critical": false },
+      { "min": 45, "max": 59,  "status": "Moderately Reduced – CKD Stage 3a",         "critical": false },
+      { "min": 60, "max": 89,  "status": "Mildly Reduced – CKD Stage 2",              "critical": false },
+      { "min": 90, "max": 200, "status": "Normal",                                     "critical": false }
+    ],
+    "source": "National Kidney Foundation (NKF) / KDIGO Guidelines"
+  },
+  "uric_acid_male": {
+    "name": "Uric Acid (Male)",
+    "aliases": ["uric acid male", "serum uric acid male", "urate male"],
+    "unit": "mg/dL",
+    "description": "Breakdown product of purines. Elevated uric acid (hyperuricemia) can cause gout and kidney stones.",
+    "ranges": [
+      { "min": 0.0,  "max": 3.4,  "status": "Low",                                         "critical": false },
+      { "min": 3.5,  "max": 7.2,  "status": "Normal",                                      "critical": false },
+      { "min": 7.3,  "max": 10.0, "status": "High – Hyperuricemia / Gout Risk",            "critical": false },
+      { "min": 10.1, "max": 30.0, "status": "Critically High – Severe Gout / Renal Risk",  "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "uric_acid_female": {
+    "name": "Uric Acid (Female)",
+    "aliases": ["uric acid female", "serum uric acid female", "urate female"],
+    "unit": "mg/dL",
+    "description": "Breakdown product of purines. Females have a lower normal threshold.",
+    "ranges": [
+      { "min": 0.0, "max": 2.3,  "status": "Low",                                         "critical": false },
+      { "min": 2.4, "max": 6.0,  "status": "Normal",                                      "critical": false },
+      { "min": 6.1, "max": 9.0,  "status": "High – Hyperuricemia / Gout Risk",            "critical": false },
+      { "min": 9.1, "max": 30.0, "status": "Critically High – Severe Gout / Renal Risk",  "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "tsh": {
+    "name": "Thyroid Stimulating Hormone (TSH)",
+    "aliases": ["tsh", "thyroid stimulating hormone", "thyrotropin", "thyroid function test", "tft"],
+    "unit": "mIU/L",
+    "description": "Hormone from the pituitary that regulates thyroid function. High TSH suggests hypothyroidism; low TSH suggests hyperthyroidism.",
+    "ranges": [
+      { "min": 0.0,  "max": 0.09,  "status": "Critically Low – Severe Hyperthyroidism",  "critical": true  },
+      { "min": 0.10, "max": 0.39,  "status": "Low – Possible Hyperthyroidism",           "critical": false },
+      { "min": 0.40, "max": 4.50,  "status": "Normal",                                   "critical": false },
+      { "min": 4.51, "max": 10.0,  "status": "High – Possible Hypothyroidism",           "critical": false },
+      { "min": 10.1, "max": 100.0, "status": "Critically High – Severe Hypothyroidism",  "critical": true  }
+    ],
+    "source": "American Thyroid Association (ATA) / Mayo Clinic"
+  },
+  "free_t4": {
+    "name": "Free Thyroxine (Free T4)",
+    "aliases": ["free t4", "ft4", "free thyroxine", "thyroxine free", "t4 free"],
+    "unit": "ng/dL",
+    "description": "Active thyroid hormone. Measured alongside TSH to assess thyroid function. Low free T4 with high TSH confirms hypothyroidism.",
+    "ranges": [
+      { "min": 0.0,  "max": 0.59, "status": "Critically Low – Severe Hypothyroidism", "critical": true  },
+      { "min": 0.60, "max": 0.79, "status": "Low – Hypothyroidism",                   "critical": false },
+      { "min": 0.80, "max": 1.80, "status": "Normal",                                 "critical": false },
+      { "min": 1.81, "max": 3.0,  "status": "High – Hyperthyroidism",                 "critical": false },
+      { "min": 3.1,  "max": 10.0, "status": "Critically High – Thyroid Storm Risk",   "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges / American Thyroid Association (ATA)"
+  },
+  "vitamin_d": {
+    "name": "25-Hydroxyvitamin D",
+    "aliases": ["vitamin d", "vit d", "25-oh vitamin d", "25-hydroxyvitamin d", "calcidiol", "vitamin d3", "cholecalciferol"],
+    "unit": "ng/mL",
+    "description": "Measures vitamin D status. Essential for bone health, immune function, and calcium absorption. Deficiency is widespread globally.",
+    "ranges": [
+      { "min": 0,   "max": 11.9, "status": "Severely Deficient",                     "critical": true  },
+      { "min": 12,  "max": 19.9, "status": "Deficient",                              "critical": false },
+      { "min": 20,  "max": 29.9, "status": "Insufficient",                           "critical": false },
+      { "min": 30,  "max": 100,  "status": "Sufficient – Normal",                    "critical": false },
+      { "min": 100.1,"max": 500, "status": "Possible Toxicity – Hypervitaminosis D", "critical": true  }
+    ],
+    "source": "NIH Office of Dietary Supplements / Endocrine Society"
+  },
+  "vitamin_b12": {
+    "name": "Vitamin B12 (Cobalamin)",
+    "aliases": ["vitamin b12", "vit b12", "b12", "cobalamin", "cyanocobalamin"],
+    "unit": "pg/mL",
+    "description": "Essential for nerve function, red blood cell formation, and DNA synthesis. Deficiency causes megaloblastic anemia and neurological symptoms.",
+    "ranges": [
+      { "min": 0,   "max": 99,    "status": "Critically Deficient – Neurological Risk",       "critical": true  },
+      { "min": 100, "max": 199,   "status": "Deficient",                                      "critical": false },
+      { "min": 200, "max": 299,   "status": "Borderline Low",                                 "critical": false },
+      { "min": 300, "max": 900,   "status": "Normal",                                         "critical": false },
+      { "min": 901, "max": 10000, "status": "High – Usually Supplementation or Liver Disease","critical": false }
+    ],
+    "source": "NIH Office of Dietary Supplements / Mayo Clinic"
+  },
+  "folate_serum": {
+    "name": "Serum Folate (Vitamin B9)",
+    "aliases": ["folate", "folic acid", "vitamin b9", "serum folate", "folate level"],
+    "unit": "ng/mL",
+    "description": "Essential for DNA synthesis and cell division. Deficiency causes megaloblastic anemia and neural tube defects in pregnancy.",
+    "ranges": [
+      { "min": 0.0,  "max": 1.9,   "status": "Critically Low – Severe Deficiency",   "critical": true  },
+      { "min": 2.0,  "max": 2.9,   "status": "Deficient",                            "critical": false },
+      { "min": 3.0,  "max": 16.0,  "status": "Normal",                               "critical": false },
+      { "min": 16.1, "max": 100.0, "status": "High – Typically from Supplementation","critical": false }
+    ],
+    "source": "Mayo Clinic / NIH Office of Dietary Supplements"
+  },
+  "iron_serum": {
+    "name": "Serum Iron",
+    "aliases": ["serum iron", "iron", "iron level", "fe", "blood iron"],
+    "unit": "ug/dL",
+    "description": "Measures iron levels in the blood. Used to diagnose iron deficiency anemia or iron overload (hemochromatosis).",
+    "ranges": [
+      { "min": 0,   "max": 29,   "status": "Critically Low – Severe Iron Deficiency",          "critical": true  },
+      { "min": 30,  "max": 59,   "status": "Low – Iron Deficiency",                            "critical": false },
+      { "min": 60,  "max": 170,  "status": "Normal",                                           "critical": false },
+      { "min": 171, "max": 300,  "status": "High – Iron Overload Risk",                        "critical": false },
+      { "min": 301, "max": 1000, "status": "Critically High – Severe Iron Overload / Toxicity","critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "ferritin_male": {
+    "name": "Ferritin (Male)",
+    "aliases": ["ferritin male", "serum ferritin male"],
+    "unit": "ng/mL",
+    "description": "Protein that stores iron; reflects total body iron stores. Low ferritin is the earliest sign of iron deficiency.",
+    "ranges": [
+      { "min": 0,    "max": 11,   "status": "Low – Iron Deficiency",                               "critical": false },
+      { "min": 12,   "max": 300,  "status": "Normal",                                              "critical": false },
+      { "min": 301,  "max": 1000, "status": "High – Possible Hemochromatosis or Inflammation",     "critical": false },
+      { "min": 1001, "max": 5000, "status": "Critically High – Severe Iron Overload or Liver Disease","critical": true }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "ferritin_female": {
+    "name": "Ferritin (Female)",
+    "aliases": ["ferritin female", "serum ferritin female"],
+    "unit": "ng/mL",
+    "description": "Protein that stores iron. Females (non-pregnant) have a lower normal range.",
+    "ranges": [
+      { "min": 0,   "max": 11,   "status": "Low – Iron Deficiency",                               "critical": false },
+      { "min": 12,  "max": 150,  "status": "Normal",                                              "critical": false },
+      { "min": 151, "max": 500,  "status": "High – Possible Hemochromatosis or Inflammation",     "critical": false },
+      { "min": 501, "max": 5000, "status": "Critically High – Severe Iron Overload or Liver Disease","critical": true }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "sodium": {
+    "name": "Serum Sodium",
+    "aliases": ["sodium", "serum sodium", "na", "na+", "blood sodium", "sodium level"],
+    "unit": "mEq/L",
+    "description": "Primary electrolyte controlling fluid balance and nerve/muscle function. Abnormal levels cause neurological symptoms.",
+    "ranges": [
+      { "min": 0,   "max": 119,  "status": "Critically Low – Severe Hyponatremia / Seizure Risk", "critical": true  },
+      { "min": 120, "max": 134,  "status": "Low – Hyponatremia",                                  "critical": false },
+      { "min": 135, "max": 145,  "status": "Normal",                                              "critical": false },
+      { "min": 146, "max": 155,  "status": "High – Hypernatremia",                                "critical": false },
+      { "min": 156, "max": 200,  "status": "Critically High – Severe Hypernatremia",              "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "potassium": {
+    "name": "Serum Potassium",
+    "aliases": ["potassium", "serum potassium", "k", "k+", "blood potassium"],
+    "unit": "mEq/L",
+    "description": "Electrolyte critical for heart rhythm, muscle function, and nerve signaling. Both low and high levels can cause life-threatening cardiac arrhythmias.",
+    "ranges": [
+      { "min": 0.0, "max": 2.9,  "status": "Critically Low – Severe Hypokalemia / Cardiac Risk",   "critical": true  },
+      { "min": 3.0, "max": 3.4,  "status": "Low – Hypokalemia",                                    "critical": false },
+      { "min": 3.5, "max": 5.0,  "status": "Normal",                                               "critical": false },
+      { "min": 5.1, "max": 5.9,  "status": "High – Hyperkalemia",                                  "critical": false },
+      { "min": 6.0, "max": 20.0, "status": "Critically High – Severe Hyperkalemia / Cardiac Risk",  "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "chloride": {
+    "name": "Serum Chloride",
+    "aliases": ["chloride", "serum chloride", "cl", "cl-", "blood chloride"],
+    "unit": "mEq/L",
+    "description": "Electrolyte that helps maintain fluid balance and acid-base status. Measured as part of the basic metabolic panel.",
+    "ranges": [
+      { "min": 0,   "max": 79,  "status": "Critically Low – Severe Hypochloremia", "critical": true  },
+      { "min": 80,  "max": 95,  "status": "Low – Hypochloremia",                   "critical": false },
+      { "min": 96,  "max": 106, "status": "Normal",                                "critical": false },
+      { "min": 107, "max": 120, "status": "High – Hyperchloremia",                 "critical": false },
+      { "min": 121, "max": 200, "status": "Critically High",                       "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "bicarbonate": {
+    "name": "Serum Bicarbonate (CO2)",
+    "aliases": ["bicarbonate", "bicarb", "co2", "serum bicarbonate", "hco3", "hco3-"],
+    "unit": "mEq/L",
+    "description": "Reflects the body's acid-base balance. Low bicarbonate indicates acidosis; high bicarbonate indicates alkalosis.",
+    "ranges": [
+      { "min": 0,  "max": 14,  "status": "Critically Low – Severe Metabolic Acidosis",   "critical": true  },
+      { "min": 15, "max": 21,  "status": "Low – Metabolic Acidosis",                     "critical": false },
+      { "min": 22, "max": 29,  "status": "Normal",                                       "critical": false },
+      { "min": 30, "max": 39,  "status": "High – Metabolic Alkalosis",                   "critical": false },
+      { "min": 40, "max": 100, "status": "Critically High – Severe Metabolic Alkalosis",  "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "calcium_serum": {
+    "name": "Serum Calcium (Total)",
+    "aliases": ["calcium", "serum calcium", "ca", "ca2+", "blood calcium", "total calcium"],
+    "unit": "mg/dL",
+    "description": "Essential for bone structure, nerve transmission, and muscle contraction. Abnormal levels affect neuromuscular and cardiac function.",
+    "ranges": [
+      { "min": 0.0,  "max": 7.0,  "status": "Critically Low – Severe Hypocalcemia / Tetany Risk", "critical": true  },
+      { "min": 7.1,  "max": 8.4,  "status": "Low – Hypocalcemia",                                 "critical": false },
+      { "min": 8.5,  "max": 10.2, "status": "Normal",                                             "critical": false },
+      { "min": 10.3, "max": 12.0, "status": "High – Hypercalcemia",                               "critical": false },
+      { "min": 12.1, "max": 30.0, "status": "Critically High – Hypercalcemic Crisis",             "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "magnesium": {
+    "name": "Serum Magnesium",
+    "aliases": ["magnesium", "serum magnesium", "mg", "mg2+", "blood magnesium"],
+    "unit": "mg/dL",
+    "description": "Electrolyte important for muscle and nerve function, blood sugar control, and blood pressure regulation.",
+    "ranges": [
+      { "min": 0.0, "max": 1.0,  "status": "Critically Low – Seizure / Arrhythmia Risk",   "critical": true  },
+      { "min": 1.1, "max": 1.6,  "status": "Low – Hypomagnesemia",                         "critical": false },
+      { "min": 1.7, "max": 2.2,  "status": "Normal",                                       "critical": false },
+      { "min": 2.3, "max": 4.9,  "status": "High – Hypermagnesemia",                       "critical": false },
+      { "min": 5.0, "max": 20.0, "status": "Critically High – Respiratory Depression Risk", "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "phosphorus": {
+    "name": "Serum Phosphorus (Phosphate)",
+    "aliases": ["phosphorus", "phosphate", "serum phosphorus", "serum phosphate", "phos"],
+    "unit": "mg/dL",
+    "description": "Mineral important for bone formation and energy metabolism. Abnormal levels often indicate kidney disease or parathyroid disorders.",
+    "ranges": [
+      { "min": 0.0, "max": 1.4,  "status": "Critically Low – Severe Hypophosphatemia",   "critical": true  },
+      { "min": 1.5, "max": 2.4,  "status": "Low – Hypophosphatemia",                     "critical": false },
+      { "min": 2.5, "max": 4.5,  "status": "Normal",                                     "critical": false },
+      { "min": 4.6, "max": 6.0,  "status": "High – Hyperphosphatemia",                   "critical": false },
+      { "min": 6.1, "max": 20.0, "status": "Critically High – Severe Hyperphosphatemia", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "total_protein": {
+    "name": "Total Serum Protein",
+    "aliases": ["total protein", "serum protein", "protein total", "tp"],
+    "unit": "g/dL",
+    "description": "Measures albumin and globulin in the blood. Reflects nutritional status and liver/kidney function.",
+    "ranges": [
+      { "min": 0.0,  "max": 4.9,  "status": "Critically Low – Severe Malnutrition or Protein Loss", "critical": true  },
+      { "min": 5.0,  "max": 5.9,  "status": "Low – Malnutrition or Liver Disease",                  "critical": false },
+      { "min": 6.0,  "max": 8.3,  "status": "Normal",                                               "critical": false },
+      { "min": 8.4,  "max": 10.0, "status": "High – Dehydration or Multiple Myeloma",               "critical": false },
+      { "min": 10.1, "max": 20.0, "status": "Critically High",                                       "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "albumin": {
+    "name": "Serum Albumin",
+    "aliases": ["albumin", "serum albumin", "alb", "blood albumin"],
+    "unit": "g/dL",
+    "description": "Main protein made by the liver. Low albumin indicates liver disease, malnutrition, or kidney disease (nephrotic syndrome).",
+    "ranges": [
+      { "min": 0.0, "max": 2.4,  "status": "Critically Low – Severe Hypoalbuminemia / Edema Risk", "critical": true  },
+      { "min": 2.5, "max": 3.4,  "status": "Low – Hypoalbuminemia",                                "critical": false },
+      { "min": 3.5, "max": 5.0,  "status": "Normal",                                               "critical": false },
+      { "min": 5.1, "max": 10.0, "status": "High – Dehydration",                                   "critical": false }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "insulin_fasting": {
+    "name": "Fasting Insulin",
+    "aliases": ["fasting insulin", "insulin fasting", "serum insulin", "insulin level"],
+    "unit": "uIU/mL",
+    "description": "Measures insulin produced by the pancreas. Elevated fasting insulin indicates insulin resistance; used in metabolic syndrome assessment.",
+    "ranges": [
+      { "min": 0.0,   "max": 2.9,   "status": "Low",                                          "critical": false },
+      { "min": 3.0,   "max": 25.0,  "status": "Normal",                                       "critical": false },
+      { "min": 25.1,  "max": 100.0, "status": "High – Insulin Resistance / Hyperinsulinemia", "critical": false },
+      { "min": 100.1, "max": 500.0, "status": "Critically High – Severe Hyperinsulinemia",    "critical": true  }
+    ],
+    "source": "American Diabetes Association (ADA) / Endocrine Society"
+  },
+  "c_reactive_protein": {
+    "name": "C-Reactive Protein (CRP)",
+    "aliases": ["crp", "c reactive protein", "c-reactive protein", "hs-crp", "high sensitivity crp"],
+    "unit": "mg/L",
+    "description": "Marker of systemic inflammation. Elevated CRP indicates active infection, inflammation, or cardiovascular risk.",
+    "ranges": [
+      { "min": 0.0,  "max": 1.0,   "status": "Low Risk / Normal",                                       "critical": false },
+      { "min": 1.1,  "max": 3.0,   "status": "Average Cardiovascular Risk",                             "critical": false },
+      { "min": 3.1,  "max": 10.0,  "status": "High Cardiovascular Risk",                                "critical": false },
+      { "min": 10.1, "max": 50.0,  "status": "Significantly Elevated – Acute Infection or Inflammation","critical": false },
+      { "min": 50.1, "max": 1000.0,"status": "Critically Elevated – Severe Sepsis or Major Trauma",     "critical": true  }
+    ],
+    "source": "American Heart Association (AHA) / Mayo Clinic"
+  },
+  "esr_male": {
+    "name": "Erythrocyte Sedimentation Rate (Male)",
+    "aliases": ["esr male", "sed rate male", "sedimentation rate male", "erythrocyte sedimentation rate male"],
+    "unit": "mm/hr",
+    "description": "Non-specific marker of inflammation in males. Used to monitor inflammatory conditions. Normal values increase with age.",
+    "note": "Upper limit of normal is 15 mm/hr for males under 50. For males over 50: age divided by 2.",
+    "ranges": [
+      { "min": 0,   "max": 15,  "status": "Normal",                                       "critical": false },
+      { "min": 16,  "max": 40,  "status": "Mildly Elevated – Possible Inflammation",      "critical": false },
+      { "min": 41,  "max": 100, "status": "Significantly Elevated – Active Inflammation",  "critical": false },
+      { "min": 101, "max": 200, "status": "Critically Elevated – Severe Systemic Disease", "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "esr_female": {
+    "name": "Erythrocyte Sedimentation Rate (Female)",
+    "aliases": ["esr female", "sed rate female", "sedimentation rate female", "erythrocyte sedimentation rate female"],
+    "unit": "mm/hr",
+    "description": "Non-specific marker of inflammation in females. Females have a higher normal upper limit than males. Normal values increase with age.",
+    "note": "Upper limit of normal is 20 mm/hr for females under 50. For females over 50: (age + 10) divided by 2.",
+    "ranges": [
+      { "min": 0,   "max": 20,  "status": "Normal",                                       "critical": false },
+      { "min": 21,  "max": 50,  "status": "Mildly Elevated – Possible Inflammation",      "critical": false },
+      { "min": 51,  "max": 100, "status": "Significantly Elevated – Active Inflammation",  "critical": false },
+      { "min": 101, "max": 200, "status": "Critically Elevated – Severe Systemic Disease", "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "prothrombin_time": {
+    "name": "Prothrombin Time (PT)",
+    "aliases": ["pt", "prothrombin time", "protime", "coagulation time"],
+    "unit": "seconds",
+    "description": "Measures how long blood takes to clot via the extrinsic pathway. Used to assess liver function and monitor warfarin therapy.",
+    "ranges": [
+      { "min": 0.0,  "max": 10.9,  "status": "Short – Hypercoagulable State",              "critical": false },
+      { "min": 11.0, "max": 13.5,  "status": "Normal",                                     "critical": false },
+      { "min": 13.6, "max": 20.0,  "status": "Prolonged – Bleeding Risk",                  "critical": false },
+      { "min": 20.1, "max": 100.0, "status": "Critically Prolonged – Severe Coagulopathy", "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "inr": {
+    "name": "International Normalized Ratio (INR)",
+    "aliases": ["inr", "international normalized ratio", "pt inr", "prothrombin inr"],
+    "unit": "ratio",
+    "description": "Standardized ratio of prothrombin time. Used to monitor anticoagulant therapy (warfarin). Normal range applies to non-anticoagulated patients.",
+    "ranges": [
+      { "min": 0.0, "max": 0.8,  "status": "Low – Hypercoagulable",                         "critical": false },
+      { "min": 0.9, "max": 1.1,  "status": "Normal (no anticoagulation)",                    "critical": false },
+      { "min": 2.0, "max": 3.0,  "status": "Therapeutic Range (warfarin – most indications)","critical": false },
+      { "min": 3.1, "max": 4.9,  "status": "Supratherapeutic – Bleeding Risk",               "critical": false },
+      { "min": 5.0, "max": 10.0, "status": "Critically High – Severe Bleeding Risk",         "critical": true  }
+    ],
+    "source": "Mayo Clinic / American College of Cardiology (ACC)"
+  },
+  "aptt": {
+    "name": "Activated Partial Thromboplastin Time (aPTT)",
+    "aliases": ["aptt", "ptt", "partial thromboplastin time", "activated ptt", "activated partial thromboplastin"],
+    "unit": "seconds",
+    "description": "Measures time to clot via intrinsic pathway. Used to assess bleeding disorders and monitor heparin therapy.",
+    "ranges": [
+      { "min": 0,  "max": 24,  "status": "Short – Possible Hypercoagulable State",             "critical": false },
+      { "min": 25, "max": 35,  "status": "Normal",                                             "critical": false },
+      { "min": 36, "max": 70,  "status": "Prolonged – Clotting Factor Deficiency or Heparin",  "critical": false },
+      { "min": 71, "max": 200, "status": "Critically Prolonged – Severe Bleeding Risk",        "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "neutrophils_percent": {
+    "name": "Neutrophils (% of WBC)",
+    "aliases": ["neutrophils", "neutrophil percent", "neutrophil %", "polymorphs", "segs", "segmented neutrophils", "polys"],
+    "unit": "%",
+    "description": "Most abundant white blood cell type; first responders to bacterial infection. Elevated in infection/inflammation; low in bone marrow suppression.",
+    "ranges": [
+      { "min": 0.0,  "max": 19.9,  "status": "Critically Low – Agranulocytosis Risk", "critical": true  },
+      { "min": 20.0, "max": 44.9,  "status": "Low – Neutropenia",                    "critical": false },
+      { "min": 45.0, "max": 74.0,  "status": "Normal",                               "critical": false },
+      { "min": 74.1, "max": 89.9,  "status": "High – Neutrophilia",                  "critical": false },
+      { "min": 90.0, "max": 100.0, "status": "Critically High",                      "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "lymphocytes_percent": {
+    "name": "Lymphocytes (% of WBC)",
+    "aliases": ["lymphocytes", "lymphocyte percent", "lymphocyte %", "lymphs"],
+    "unit": "%",
+    "description": "White blood cells (T-cells, B-cells, NK cells) involved in adaptive immunity. Elevated in viral infections; low in immunosuppression.",
+    "ranges": [
+      { "min": 0.0,  "max": 9.9,   "status": "Critically Low – Severe Lymphopenia", "critical": true  },
+      { "min": 10.0, "max": 19.9,  "status": "Low – Lymphopenia",                   "critical": false },
+      { "min": 20.0, "max": 44.0,  "status": "Normal",                              "critical": false },
+      { "min": 44.1, "max": 60.0,  "status": "High – Lymphocytosis",                "critical": false },
+      { "min": 60.1, "max": 100.0, "status": "Critically High",                     "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  },
+  "mcv": {
+    "name": "Mean Corpuscular Volume (MCV)",
+    "aliases": ["mcv", "mean corpuscular volume", "mean cell volume"],
+    "unit": "fL",
+    "description": "Average size of red blood cells. Used to classify anemia: low MCV = microcytic (iron deficiency); high MCV = macrocytic (B12/folate deficiency).",
+    "ranges": [
+      { "min": 0.0,  "max": 59.9,  "status": "Critically Low – Severe Microcytosis",                      "critical": true  },
+      { "min": 60.0, "max": 79.9,  "status": "Low – Microcytic (Iron Deficiency, Thalassemia)",           "critical": false },
+      { "min": 80.0, "max": 96.0,  "status": "Normal",                                                    "critical": false },
+      { "min": 96.1, "max": 115.0, "status": "High – Macrocytic (B12/Folate Deficiency, Liver Disease)",  "critical": false },
+      { "min": 115.1,"max": 200.0, "status": "Critically High – Severe Macrocytosis",                     "critical": true  }
+    ],
+    "source": "Mayo Clinic / NIH MedlinePlus"
+  },
+  "mchc": {
+    "name": "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+    "aliases": ["mchc", "mean corpuscular hemoglobin concentration", "mean cell hemoglobin concentration"],
+    "unit": "g/dL",
+    "description": "Average concentration of hemoglobin in red blood cells. Helps differentiate types of anemia.",
+    "ranges": [
+      { "min": 0.0,  "max": 27.9, "status": "Critically Low – Severe Hypochromia",          "critical": true  },
+      { "min": 28.0, "max": 31.9, "status": "Low – Hypochromic (Iron Deficiency Anemia)",   "critical": false },
+      { "min": 32.0, "max": 36.0, "status": "Normal",                                        "critical": false },
+      { "min": 36.1, "max": 38.0, "status": "High – Hereditary Spherocytosis / Dehydration","critical": false },
+      { "min": 38.1, "max": 50.0, "status": "Critically High",                               "critical": true  }
+    ],
+    "source": "Mayo Clinic Reference Ranges"
+  }
+}
